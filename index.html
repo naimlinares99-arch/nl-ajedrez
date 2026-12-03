@@ -63,7 +63,7 @@ nav .btn{min-height:42px;padding:0 20px;color:#0b0907}
 .stats b{display:block;font:600 34px "Playfair Display",serif;color:var(--gold);line-height:1}
 .stats span{font-size:13px;color:var(--mute)}
 .heroimg{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -40px #000}
-.heroimg img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.heroimg{position:relative;aspect-ratio:4/3;background:#1a110a}.heroimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.heroimg img.on{opacity:1}.dots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#ffffff55;cursor:pointer}.dots button[aria-current=true]{background:var(--gold);width:26px;border-radius:6px}
 /* trust */
 .trust{border-block:1px solid var(--line);background:var(--bg2);padding:22px max(4vw,16px)}
 .trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -106,7 +106,7 @@ nav .btn{min-height:42px;padding:0 20px;color:#0b0907}
 .fin-2 .rs{background:linear-gradient(160deg,color-mix(in srgb,var(--r) 88%,white),var(--r) 28%,var(--r))}
 .pc{position:absolute;width:9.4%;aspect-ratio:40/90;transform-origin:50% 100%;transform:rotateZ(calc(-1 * var(--rz))) rotateX(-90deg)}
 .pc svg{width:100%;height:100%;overflow:visible}
-.mine{fill:url(#gp)}
+.fA{fill:url(#gA)}.fB{fill:url(#gB)}.shd{fill:url(#gS);pointer-events:none}.fin-0 .pc svg{opacity:.94}
 .ghost{fill:#ffffff22;stroke:#ffffffc0;stroke-width:1.2;stroke-dasharray:3 2.4}
 .hint2{position:absolute;left:14px;bottom:12px;font-size:13px;color:#d8c8b8cc;pointer-events:none}
 .tag{position:absolute;right:14px;top:12px;font-size:13px;color:var(--ink);background:#0008;padding:6px 12px;border-radius:999px;pointer-events:none}
@@ -130,7 +130,7 @@ textarea::placeholder{color:#7d7368}
 .big{font:600 clamp(34px,4vw,44px)/1 "Playfair Display",serif;color:var(--gold);white-space:nowrap}
 .small{font-size:13px;color:var(--mute)}
 /* gallery */
-.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.gal.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card .ph{border-radius:12px;overflow:hidden;background:#1a110a}.card .ph img{width:100%;aspect-ratio:4/3;object-fit:cover}.team{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--bg2)}.team>b{display:block;margin-bottom:2px}.sub{display:block;font-size:13px;color:var(--mute);margin:12px 0 8px}.chip.none .sw{background:repeating-linear-gradient(45deg,#ffffff30 0 3px,transparent 3px 6px)!important}.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:28px}.way{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:20px}.way p{color:var(--mute);font-size:15px;margin-top:6px}.way .pp{display:flex;gap:6px;margin-bottom:12px}.way .pp i{width:22px;height:34px;border-radius:11px 11px 6px 6px;box-shadow:inset -4px 0 6px #0006,inset 3px 0 5px #fff4}
 .gal button{all:unset;cursor:pointer;position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);display:block;background:#1a110a}
 .gal img{width:100%;aspect-ratio:4/3;object-fit:contain;transition:transform .5s}
 .gal button:hover img{transform:scale(1.04)}
@@ -194,18 +194,18 @@ footer{border-top:1px solid var(--line);padding:56px max(4vw,16px) 28px}
 .fade.in{opacity:1;transform:none}
 .sticky{display:none}
 @media(max-width:980px){nav{display:none;position:absolute;top:var(--hh);left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#0b0907f5;border-bottom:1px solid var(--line);padding:8px max(4vw,16px) 18px}nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}nav .btn{margin-top:12px;border-bottom:0}.menu{display:block}
-.hero .wrap,.config .wrap2,.about .wrap{grid-template-columns:minmax(0,1fr)}.stagebox{position:static}.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.cards,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.woods{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:minmax(0,1fr);gap:22px}.tl::before{display:none}.st{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;text-align:left}.st .num{margin:0;grid-row:span 2}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ft>div:first-child{grid-column:1/-1}}
+.hero .wrap,.config .wrap2,.about .wrap{grid-template-columns:minmax(0,1fr)}.stagebox{position:static}.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.cards,.gal,.gal.three{grid-template-columns:repeat(2,minmax(0,1fr))}.ways{grid-template-columns:minmax(0,1fr)}.woods{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:minmax(0,1fr);gap:22px}.tl::before{display:none}.st{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 16px;text-align:left}.st .num{margin:0;grid-row:span 2}.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ft>div:first-child{grid-column:1/-1}}
 @media(max-width:600px){.cards,.gal,.finishes,.trust .wrap{grid-template-columns:minmax(0,1fr)}.sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#0b0907f5;border-top:1px solid var(--line);padding:10px 16px;gap:12px;align-items:center;justify-content:space-between}.sticky b{font:600 22px "Playfair Display",serif;color:var(--gold);white-space:nowrap}.sticky .btn{min-height:44px;padding:0 18px}body{padding-bottom:72px}.fab{bottom:88px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}.board{transition:none}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gp" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--r) 55%,black)"/><stop offset=".3" style="stop-color:var(--r)"/><stop offset=".45" style="stop-color:color-mix(in srgb,var(--r) 45%,white)"/><stop offset=".62" style="stop-color:var(--r)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--r) 50%,black)"/></linearGradient><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gA" x1="0" x2="0" y1="0" y2="1"><stop offset="0"/><stop offset=".44"/><stop offset=".6"/><stop offset="1"/></linearGradient><linearGradient id="gB" x1="0" x2="0" y1="0" y2="1"><stop offset="0"/><stop offset=".44"/><stop offset=".6"/><stop offset="1"/></linearGradient><linearGradient id="gS" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".3" stop-color="#000" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".42"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></symbol></defs></svg>
 
 <header><div class="hd">
-  <a class="logo" href="#inicio"><img src="img/logo.svg" alt="Logo NL" width="200" height="148">NL Ajedrez</a>
+  <a class="logo" href="#inicio"><img src="img/logo.svg" alt="Logo NL" width="1000" height="727">NL Ajedrez</a>
   <button class="menu" id="menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
-  <nav id="nav"><a href="#medidas">Tableros</a><a href="#armalo">Armá el tuyo</a><a href="#galeria">Galería</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a><a class="btn pri" href="#armalo">Pedir el tuyo</a></nav>
+  <nav id="nav"><a href="#medidas">Tableros</a><a href="#armalo">Armá el tuyo</a><a href="#galeria">Galería</a><a href="#piezas">Piezas</a><a href="#proceso">Proceso</a><a href="#preguntas">Preguntas</a><a class="btn pri" href="#armalo">Pedir el tuyo</a></nav>
 </div></header>
 
 <main>
@@ -215,15 +215,15 @@ footer{border-top:1px solid var(--line);padding:56px max(4vw,16px) 28px}
     <h1>Ajedrez de <span class="acc">madera y resina</span>, hecho a mano</h1>
     <p class="lead">Tableros colados, fresados y pulidos uno por uno. Vos elegís la madera y la resina; las piezas las hacemos <b>a juego con tu tablero</b>.</p>
     <div class="btns"><a class="btn pri" href="#armalo">Armá el tuyo</a><a class="btn out" href="#galeria">Ver tableros</a></div>
-    <p class="note2">Respondemos por WhatsApp · Envíos a todo el país</p>
+    <p class="note2">Respondemos por WhatsApp · Cuotas con débito vía GOcuotas · Envíos a todo el país</p>
     <div class="stats"><div><b>3</b><span>Medidas de tablero</span></div><div><b>4</b><span>Maderas</span></div><div><b>32</b><span>Piezas de resina hechas a mano</span></div></div>
   </div>
-  <div class="heroimg"><img src="img/hero.jpg" alt="Tablero de petiribí con resina roja traslúcida y piezas rojas y negras" width="1500" height="1125" fetchpriority="high"></div>
+  <div class="heroimg" id="heroS"><img class="on" src="img/hero.jpg" alt="Tablero con resina roja traslúcida y piezas rojas y negras" width="1500" height="1125" fetchpriority="high"><img src="img/g7.jpg" alt="Tablero con resina azul y piezas azul y verde agua" width="1100" height="825"><img src="img/g5.jpg" alt="Tablero con resina negra y piezas blanco perlado y negras" width="1100" height="825"><img src="img/g2.jpg" alt="Tablero de pino con resina gris perlada" width="1100" height="825"><div class="dots" id="dots"></div></div>
 </div></section>
 
 <div class="trust"><div class="wrap">
   <div class="ti"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9z"/></svg><span><b>Pieza única</b>Cada veteado y cada resina son irrepetibles</span></div>
-  <div class="ti"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></svg><span><b>Hecho a pedido</b>En nuestro taller de San Juan</span></div>
+  <div class="ti"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></svg><span><b>Cuotas con GOcuotas</b>Pagalo en cuotas con tu tarjeta de débito</span></div>
   <div class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg><span><b>Madera maciza y resina epoxi</b>Pulido a espejo, satinado al aceite</span></div>
   <div class="ti"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg><span><b>Envío asegurado</b>A todo el país, en caja de madera</span></div>
 </div></div>
@@ -254,15 +254,18 @@ footer{border-top:1px solid var(--line);padding:56px max(4vw,16px) 28px}
     <div><span class="lbl">Acabado de resina <span class="val" id="finV"></span></span><div class="chips" id="finC"></div></div>
     <div><span class="lbl">Color de resina <span class="val" id="resinV"></span></span><div class="chips" id="resinC"></div><p class="hint">Hay muchos más tonos. Si buscás uno en especial, contanos.</p></div>
     <div>
-      <label class="lbl" for="rival">Piezas</label>
-      <p class="hint" style="margin:0 0 10px">Un equipo sale del mismo color que la resina de tu tablero. Para el otro buscamos un color que se distinga a simple vista, de contraste fuerte o un tono claro y uno oscuro, para que nunca se confundan al jugar.</p>
-      <textarea id="rival" placeholder="Ej.: me gustaría un blanco perlado, o un verde más claro que el tablero"></textarea>
+      <span class="lbl">Piezas</span>
+      <p class="hint" style="margin:0">Las piezas se cuelan en resina y pueden ser de un color o combinar dos. Elegí cómo te imaginás cada equipo; lo terminamos de definir por WhatsApp.</p>
+      <div class="team"><b>Equipo 1 · del color de tu tablero</b><span class="val" id="t1V"></span><span class="sub">Combinarlo con un segundo color (opcional)</span><div class="chips" id="t1C"></div></div>
+      <div class="team"><b>Equipo 2 · el contrario</b><span class="val" id="t2V"></span><span class="sub">Color principal</span><div class="chips" id="t2aC"></div><div id="t2bW"><span class="sub">Combinarlo con un segundo color (opcional)</span><div class="chips" id="t2bC"></div></div></div>
+      <label class="sub" for="rival" style="margin-top:14px">¿Algo más que quieras contarnos?</label>
+      <textarea id="rival" placeholder="Ej.: quiero las piezas con vetas doradas, o un tono más claro que el tablero"></textarea>
     </div>
     <label class="toggle"><input type="checkbox" id="led" checked> Ver con luz LED encendida</label>
     <div class="price">
       <div><div class="small">Precio</div><div class="big" id="total"></div></div>
       <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener"><svg width="20" height="20" fill="currentColor"><use href="#wa"/></svg>Consultar por WhatsApp</a>
-      <p class="small">Se abre WhatsApp con tu configuración ya escrita. Las formas de pago las vemos por ahí.</p>
+      <p class="small">Se abre WhatsApp con tu configuración ya escrita. Podés pagarlo en cuotas con tarjeta de débito a través de GOcuotas.</p>
     </div>
   </form>
   </div>
@@ -273,7 +276,13 @@ footer{border-top:1px solid var(--line);padding:56px max(4vw,16px) 28px}
   <div class="gal" id="gal"></div>
 </div></section>
 
-<section class="band alt" id="materiales"><div class="wrap">
+<section class="band alt" id="piezas"><div class="wrap">
+  <div class="head fade"><span class="eyebrow">Piezas</span><h2>Piezas a tu gusto</h2><div class="div"></div><p>Las 32 piezas se cuelan a mano en resina. Pueden ser de un solo color o combinar dos, y siempre buscamos que los dos equipos se distingan a simple vista.</p></div>
+  <div class="ways" id="ways"></div>
+  <div class="gal three" id="galP"></div>
+</div></section>
+
+<section class="band" id="materiales"><div class="wrap">
   <div class="head fade"><span class="eyebrow">Materiales</span><h2>Cuatro maderas, tres acabados</h2><div class="div"></div><p>La madera queda satinada con aceite y cera; la resina, pulida a espejo.</p></div>
   <div class="woods" id="woods"></div>
   <div class="finishes" id="fins"></div>
@@ -298,16 +307,16 @@ footer{border-top:1px solid var(--line);padding:56px max(4vw,16px) 28px}
     <p>Un equipo va siempre del color de tu tablero y el otro lo elegimos <b>juntos por WhatsApp</b>, para que se distingan a simple vista.</p>
     <ul class="checks"><li><i>✓</i>Atención personalizada de principio a fin</li><li><i>✓</i>Piezas de resina hechas a mano, a juego</li><li><i>✓</i>Resina pulida a espejo y madera satinada</li><li><i>✓</i>Bases de paño para no rayar el tablero</li><li><i>✓</i>Caja de madera con interior en gamuza</li></ul>
   </div>
-  <img src="img/g3.jpg" alt="Caballo y alfil de resina gris perlada" width="1100" height="1100">
+  <img src="img/p_blanco1.jpg" alt="Piezas de resina blanco perlado sobre tablero de resina negra" width="1100" height="825">
 </div></section>
 
 <section class="band faq" id="preguntas"><div class="wrap">
   <div class="head fade"><span class="eyebrow">Dudas frecuentes</span><h2>Preguntas frecuentes</h2><div class="div"></div><p>Si tu duda no está acá, escribinos por WhatsApp.</p></div>
-  <details><summary>¿Cómo elijo el color de las piezas?</summary><p>Un equipo va del mismo color y acabado que la resina de tu tablero. El otro lo charlamos por WhatsApp: buscamos un color que se diferencie a simple vista, ya sea uno opuesto o un tono claro y uno oscuro de la misma familia.</p></details>
+  <details><summary>¿Cómo elijo el color de las piezas?</summary><p>Un equipo va del color de la resina de tu tablero, solo o combinado con un segundo color. El otro lo elegís vos, también de uno o dos colores; si no estás seguro, lo charlamos por WhatsApp. Siempre buscamos que los dos equipos se diferencien a simple vista.</p></details>
   <details><summary>¿Cuánto tarda en estar listo?</summary><p>Cada tablero se hace a pedido. Te confirmamos la fecha de entrega al cerrar el pedido, según la cola de trabajo.</p></details>
   <details><summary>¿Qué diferencia hay entre los acabados de resina?</summary><p>La traslúcida deja pasar la luz y se ve profunda. La perlada tiene un brillo tipo mica que cambia según el ángulo. La plena es un color sólido y parejo.</p></details>
   <details><summary>¿Hacen envíos?</summary><p>Sí, a todo el país, embalado y asegurado. En San Juan también podemos entregarlo en mano.</p></details>
-  <details><summary>¿Cómo pago?</summary><p>Coordinamos la forma de pago por WhatsApp al confirmar tu pedido.</p></details>
+  <details><summary>¿Cómo pago?</summary><p>Podés pagar en cuotas con tarjeta de débito a través de GOcuotas, o coordinar otra forma de pago por WhatsApp al confirmar tu pedido.</p></details>
   <details><summary>¿Cómo se cuida?</summary><p>Un paño seco para la resina y, cada tanto, una mano fina de cera para la madera. Evitá productos con solventes o ceras de auto.</p></details>
 </div></section>
 
@@ -320,7 +329,7 @@ footer{border-top:1px solid var(--line);padding:56px max(4vw,16px) 28px}
 
 <footer>
   <div class="ft">
-    <div><img src="img/logo.svg" alt="Logo NL" width="200" height="148"><p>Ajedrez artesanal de madera y resina, hecho a mano en San Juan, Argentina.</p></div>
+    <div><img src="img/logo.svg" alt="Logo NL" width="1000" height="727"><p>Ajedrez artesanal de madera y resina, hecho a mano en San Juan, Argentina.</p></div>
     <div><h4>Tableros</h4><ul><li><a href="#medidas">Chico · 28 cm</a></li><li><a href="#medidas">Mediano · 32 cm</a></li><li><a href="#medidas">Grande · 36 cm</a></li><li><a href="#armalo">Armá el tuyo</a></li></ul></div>
     <div><h4>Contacto</h4><ul><li><a id="waF" href="#" target="_blank" rel="noopener">WhatsApp <span id="waTxt"></span></a></li><li><a href="https://instagram.com/nl.ajedrez" target="_blank" rel="noopener">Instagram @nl.ajedrez</a></li><li><span style="color:var(--mute)">San Juan, Argentina</span></li></ul></div>
   </div>
@@ -340,19 +349,22 @@ footer{border-top:1px solid var(--line);padding:56px max(4vw,16px) 28px}
 
 <script>
 {
-const WA='5492640000000',WATXT='+54 9 264 000-0000'; /* número de ejemplo: reemplazar por el real */
+const WA='5492645132604',WATXT='+54 9 264 513-2604';
 const waUrl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 const SIZES=[{n:'Chico',cm:28,p:750000,d:'Ideal para viaje o para regalar. Compacto, con el mismo detalle que los grandes.'},{n:'Mediano',cm:32,p:850000,d:'El equilibrio justo entre tamaño de juego y presencia en la mesa.'},{n:'Grande',cm:36,p:1000000,d:'El protagonista del living. Casillas amplias y canto imponente.'}];
 const WOODS=[{n:'Petiribí',c:'#b0683a',l:'#c47d4c',d:'Rojizo dorado, veta marcada'},{n:'Roble',c:'#b48a5c',l:'#c69d6e',d:'Castaño claro, veta recta'},{n:'Eucalipto',c:'#a46448',l:'#b8785a',d:'Rosado rojizo, veta suave'},{n:'Pino',c:'#cf8e3e',l:'#dfa456',d:'Anaranjado, con nudos y veta cálida'}];
 const FINS=[{n:'Traslúcida',d:'Deja pasar la luz y se ve profunda'},{n:'Perlada',d:'Brillo tipo mica que cambia con el ángulo'},{n:'Plena',d:'Color sólido y parejo'}];
 const RESINS=[{n:'Rojo',c:'#b3202e'},{n:'Bordó',c:'#6e1a2b'},{n:'Azul',c:'#1f4f9a'},{n:'Celeste',c:'#46b4e6'},{n:'Turquesa',c:'#13a3a0'},{n:'Verde esmeralda',c:'#11845b'},{n:'Verde agua',c:'#7fd1b0'},{n:'Ámbar',c:'#d98a1c'},{n:'Violeta',c:'#6a3fa8'},{n:'Gris',c:'#7d8086'},{n:'Negro',c:'#1c1d22'},{n:'Blanco',c:'#ebe8e2'}];
-const GAL=[['hero','Rojo traslúcido','Tablero rojo con piezas rojas y negras'],['g2','Gris perlado','Pino con resina gris perlada'],['g7','Azul y verde agua','Resina azul con piezas verde agua'],['g5','Negro y blanco perlado','Resina negra con piezas blancas'],['g9','Detalle','Peones de resina gris perlada'],['g3','Detalle','Caballo y alfil gris perlado']];
-const st={s:0,w:0,f:0,r:0,led:true};
+const GAL=[['hero','Rojo traslúcido','Resina roja con piezas rojas y negras'],['g7','Azul y verde agua','Resina azul con piezas azul y verde agua'],['g5','Negro y blanco','Resina negra con piezas blanco perlado'],['g2','Gris perlado','Pino con resina gris perlada'],['b_azul2','Azul','Resina azul, vista de frente'],['b_negro_az','Negro azulado','Resina negra con piezas negras y celestes'],['b_rojo2','Rojo','Resina roja en perspectiva'],['b_negro_canto','Detalle','Canto de madera y resina negra']];
+const GALP=[['p_blanco1','Blanco perlado','Piezas blanco perlado'],['b_negro_bl','Negro traslúcido','Caballo y torre negros'],['g3','Gris perlado','Caballo y alfil gris perlado'],['g9','Gris perlado','Peones con brillo tipo mica'],['b_negro_az','Negro y celeste','Piezas negras con puntas celestes'],['g7','Azul y verde agua','Dos equipos, dos colores']];
+const PCOL=[{n:'Rojo',c:'#b3202e'},{n:'Bordó',c:'#6e1a2b'},{n:'Azul',c:'#1f4f9a'},{n:'Celeste',c:'#46b4e6'},{n:'Turquesa',c:'#13a3a0'},{n:'Verde esmeralda',c:'#11845b'},{n:'Verde agua',c:'#7fd1b0'},{n:'Ámbar',c:'#d98a1c'},{n:'Dorado',c:'#c9a646'},{n:'Violeta',c:'#6a3fa8'},{n:'Gris perlado',c:'#9a9ca3'},{n:'Negro',c:'#1c1d22'},{n:'Blanco perlado',c:'#eeebe4'},{n:'Transparente',c:'#dde8ec'}];
+const OPT2=[{n:'Ninguno',c:null}].concat(PCOL),OPTB=[{n:'A definir',c:null}].concat(PCOL);
+const st={s:0,w:0,f:0,r:0,led:true,t1:0,t2a:13,t2b:0};
 const $=id=>document.getElementById(id);
 const ars=v=>'$'+Math.round(v).toLocaleString('es-AR');
 const root=document.documentElement,board=$('board');
 const finBg=(c,f)=>f===0?`radial-gradient(circle at 35% 30%,#ffffffa0,${c} 45%,${c}cc)`:f===1?`linear-gradient(120deg,${c} 0 30%,#ffffffb0 45%,${c} 60%,${c}e0 75%,#ffffff70 88%,${c})`:c;
-const chips=(el,arr,key,label,sw,cls)=>{el.innerHTML=arr.map((o,i)=>`<button type="button" class="chip${cls||''}" data-k="${key}" data-i="${i}" aria-pressed="${st[key]===i}" ${cls?`aria-label="${o.n}" title="${o.n}"`:''}>${sw?`<span class="sw" style="background:${sw(o,i)}"></span>`:''}${label(o)}</button>`).join('')};
+const chips=(el,arr,key,label,sw,cls)=>{el.innerHTML=arr.map((o,i)=>`<button type="button" class="chip${cls||''}${o.c===null?' none':''}" data-k="${key}" data-i="${i}" aria-pressed="${st[key]===i}" ${cls?`aria-label="${o.n}" title="${o.n}"`:''}>${sw?`<span class="sw" style="background:${sw(o,i)}"></span>`:''}${label(o)}</button>`).join('')};
 const lathe=p=>{const L=p.map(([x,y])=>`${(20-x).toFixed(1)} ${y}`),R=p.slice().reverse().map(([x,y])=>`${(20+x).toFixed(1)} ${y}`);return 'M'+L.concat(R).join(' L')+'Z'};
 const BASE=[[17,90],[17,86],[14,84],[15,81],[11,79]];
 const circ=(cx,cy,r)=>`M${cx-r} ${cy}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
@@ -367,13 +379,14 @@ const ROW='RNBQKBNR';
 function buildBoard(){
   let cells='';for(let r=0;r<8;r++)for(let c=0;c<8;c++){const dark=(r+c)%2;
     cells+=`<i class="${dark?'rs':'wd'}" style="--ga:${dark?100+((r*29+c*17)%60):80+((r*37+c*53)%25)}deg;--hx:${20+((r*41+c*13)%60)}%;--hy:${20+((r*23+c*31)%60)}%"></i>`;}
-  const pc=(t,r,c,cl)=>`<div class="pc" style="left:${(c+.5)*12.5-4.7}%;bottom:${100-(r+.5)*12.5}%"><svg viewBox="0 0 40 90"><path class="${cl}" d="${SH[t]}" fill-rule="evenodd"/></svg></div>`;
-  let pcs='';for(let c=0;c<8;c++){pcs+=pc(ROW[c],0,c,'ghost')+pc('P',1,c,'ghost')+pc('P',6,c,'mine')+pc(ROW[c],7,c,'mine');}
+  const pc=(t,r,c,cl)=>`<div class="pc" style="left:${(c+.5)*12.5-4.7}%;bottom:${100-(r+.5)*12.5}%"><svg viewBox="0 0 40 90"><g class="${cl}"><path class="${cl==='ghost'?'':cl}" d="${SH[t]}" fill-rule="evenodd"/>${cl==='ghost'?'':`<path class="shd" d="${SH[t]}" fill-rule="evenodd"/>`}</g></svg></div>`;
+  let pcs='';for(let c=0;c<8;c++){const b=OPTB[st.t2a].c?'fB':'ghost';pcs+=pc(ROW[c],0,c,b)+pc('P',1,c,b)+pc('P',6,c,'fA')+pc(ROW[c],7,c,'fA');}
   $('top').innerHTML=cells+pcs;
   const face=a=>a.map(d=>`<i class="${d?'rs':'wd'}" style="--ga:0deg"></i>`).join('');
   const seq=k=>[0,1,2,3,4,5,6,7].map(i=>k(i)%2);
   $('fF').innerHTML=face(seq(i=>7+i));$('fB').innerHTML=face(seq(i=>i));$('fR').innerHTML=face(seq(i=>i+7));$('fL').innerHTML=face(seq(i=>i));
 }
+function grad(id,c1,c2){const s=document.querySelectorAll('#'+id+' stop'),t=c2||c1;[t,t,c1,c1].forEach((c,i)=>s[i].setAttribute('stop-color',c));}
 function sizeBoard(){const bw=$('stage').clientWidth*(.6+.08*st.s);root.style.setProperty('--t',Math.round(bw*.085)+'px');board.style.setProperty('--bw',(60+8*st.s)+'%');}
 function render(){
   const S=SIZES[st.s],W=WOODS[st.w],F=FINS[st.f],R=RESINS[st.r];
@@ -387,17 +400,28 @@ function render(){
   $('tag').textContent=`${S.cm} × ${S.cm} cm`;
   $('total').textContent=ars(S.p);$('stTotal').textContent=ars(S.p);
   $('capL').textContent=`${S.n} · ${S.cm}×${S.cm} cm · ${W.n}`;$('capR').textContent=`Resina ${R.n.toLowerCase()} ${F.n.toLowerCase()}`;
+  const sw=o=>o.c?finBg(o.c,st.f):'transparent';
+  chips($('t1C'),OPT2,'t1',o=>o.c?'':o.n,sw,'');
+  [...$('t1C').children].forEach((b,i)=>{if(i){b.classList.add('c');b.title=b.ariaLabel=OPT2[i].n;}});
+  chips($('t2aC'),OPTB,'t2a',o=>o.c?'':o.n,sw,'');
+  [...$('t2aC').children].forEach((b,i)=>{if(i){b.classList.add('c');b.title=b.ariaLabel=OPTB[i].n;}});
+  chips($('t2bC'),OPT2,'t2b',o=>o.c?'':o.n,sw,'');
+  [...$('t2bC').children].forEach((b,i)=>{if(i){b.classList.add('c');b.title=b.ariaLabel=OPT2[i].n;}});
+  $('t2bW').hidden=!OPTB[st.t2a].c;
+  $('t1V').textContent=' · '+R.n+(st.t1?' y '+OPT2[st.t1].n.toLowerCase():'');
+  $('t2V').textContent=' · '+(OPTB[st.t2a].c?OPTB[st.t2a].n+(st.t2b?' y '+OPT2[st.t2b].n.toLowerCase():''):'a definir');
+  grad('gA',R.c,OPT2[st.t1].c);grad('gB',OPTB[st.t2a].c||'#fff',OPT2[st.t2b].c);
   sizeBoard();updateWa();
   $('fins').innerHTML=FINS.map((f,i)=>`<div class="fin"><i style="background:${finBg(R.c,i)}"></i><b>Resina ${f.n.toLowerCase()}</b><span>${f.d}</span></div>`).join('');
 }
 function updateWa(){
   const S=SIZES[st.s],W=WOODS[st.w],F=FINS[st.f],R=RESINS[st.r],pref=$('rival').value.trim();
-  const msg=`Hola! Quiero consultar por un ajedrez NL:\n• Medida: ${S.n} ${S.cm}×${S.cm} cm\n• Madera: ${W.n}\n• Resina: ${R.n}, ${F.n.toLowerCase()}\n• Piezas: un equipo color ${R.n.toLowerCase()}${pref?`; para el otro me gustaría: ${pref}`:'; el otro equipo lo charlamos'}\n• Precio web: ${ars(S.p)}`;
+  const msg=`Hola! Quiero consultar por un ajedrez NL:\n• Medida: ${S.n} ${S.cm}×${S.cm} cm\n• Madera: ${W.n}\n• Resina: ${R.n}, ${F.n.toLowerCase()}\n• Equipo 1: ${R.n.toLowerCase()}${st.t1?' combinado con '+OPT2[st.t1].n.toLowerCase():''}\n• Equipo 2: ${OPTB[st.t2a].c?OPTB[st.t2a].n.toLowerCase()+(st.t2b?' combinado con '+OPT2[st.t2b].n.toLowerCase():''):'a definir'}${pref?`\n• Comentario: ${pref}`:''}\n• Precio web: ${ars(S.p)}`;
   $('wa').href=$('wa2').href=waUrl(msg);
 }
-$('cards').innerHTML=SIZES.map((o,i)=>`<article class="card fade"><div class="vis"><div class="sq" style="--s:${70+15*i}%"></div></div><h3>${o.n} · ${o.cm} × ${o.cm} cm</h3><p>${o.d}</p><ul><li>${o.cm} cm de lado</li><li>32 piezas de 25 mm</li><li>Caja de madera</li></ul><div class="pr">${ars(o.p)}</div><a class="btn out" href="#armalo" data-s="${i}">Armar este tablero</a></article>`).join('');
+$('cards').innerHTML=SIZES.map((o,i)=>`<article class="card fade"><div class="ph"><img src="img/${['g7','g5','hero'][i]}.jpg" alt="Tablero de ejemplo" width="1100" height="825"></div><h3>${o.n} · ${o.cm} × ${o.cm} cm</h3><p>${o.d}</p><ul><li>${o.cm} cm de lado</li><li>32 piezas de 25 mm</li><li>Caja de madera</li></ul><div class="pr">${ars(o.p)}</div><a class="btn out" href="#armalo" data-s="${i}">Armar este tablero</a></article>`).join('');
 $('cards').addEventListener('click',e=>{const a=e.target.closest('[data-s]');if(!a)return;st.s=+a.dataset.s;render();});
-$('cfg').addEventListener('click',e=>{const t=e.target.closest('.chip');if(!t)return;st[t.dataset.k]=+t.dataset.i;render();});
+$('cfg').addEventListener('click',e=>{const t=e.target.closest('.chip');if(!t)return;const k=t.dataset.k,was=OPTB[st.t2a].c;st[k]=+t.dataset.i;if(k==='t2a'&&!OPTB[st.t2a].c)st.t2b=0;render();if(k==='t2a'&&!!was!==!!OPTB[st.t2a].c)buildBoard();});
 $('led').addEventListener('change',e=>{st.led=e.target.checked;render();});
 $('rival').addEventListener('input',updateWa);
 let rz=-26,drag=null;const stg=$('stage');
@@ -406,10 +430,17 @@ addEventListener('pointermove',e=>{if(!drag)return;rz=Math.max(-70,Math.min(70,d
 addEventListener('pointerup',()=>{drag=null;});addEventListener('pointercancel',()=>{drag=null;});
 const ro=new ResizeObserver(sizeBoard);ro.observe(stg);
 /* galería + visor */
-$('gal').innerHTML=GAL.map(([f,t,c],i)=>`<button type="button" data-i="${i}" aria-label="Ver ${c}"><img src="img/${f}.jpg" alt="${c}" width="1100" height="825"><span><small>${t}</small>${c}</span></button>`).join('');
-let li=0;const lb=$('lb');
-const show=i=>{li=(i+GAL.length)%GAL.length;const [f,t,c]=GAL[li];$('lbI').src=`img/${f}.jpg`;$('lbI').alt=c;$('lbC').textContent=c;$('lbW').href=waUrl(`Hola! Vi en la web el tablero "${c}" y quiero uno así.`);};
-$('gal').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;show(+b.dataset.i);lb.classList.add('on');$('lbX').focus();});
+const galHTML=L=>L.map(([f,t,c],i)=>`<button type="button" data-i="${i}" aria-label="Ver ${c}"><img src="img/${f}.jpg" alt="${c}" width="1100" height="825"><span><small>${t}</small>${c}</span></button>`).join('');
+$('gal').innerHTML=galHTML(GAL);$('galP').innerHTML=galHTML(GALP);
+let li=0,LIST=GAL;const lb=$('lb');
+const show=i=>{li=(i+LIST.length)%LIST.length;const [f,t,c]=LIST[li];$('lbI').src=`img/${f}.jpg`;$('lbI').alt=c;$('lbC').textContent=c;$('lbW').href=waUrl(`Hola! Vi en la web: "${c}" y quiero uno así.`);};
+[['gal',GAL],['galP',GALP]].forEach(([id,L])=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;LIST=L;show(+b.dataset.i);lb.classList.add('on');$('lbX').focus();}));
+$('ways').innerHTML=[['Un solo color','Todo el equipo en un tono, traslúcido, perlado o pleno.',['#b3202e','#b3202e','#b3202e']],['Dos colores combinados','Dos resinas en la misma pieza: vetas, degradés o puntas de otro color.',['#1c1d22','#46b4e6','#1c1d22']],['Contraste entre equipos','Un equipo del color del tablero y el otro bien distinto, o un claro y un oscuro.',['#1f4f9a','#7fd1b0','#eeebe4']]].map(([t,d,c])=>`<div class="way fade"><div class="pp">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div><h3>${t}</h3><p>${d}</p></div>`).join('');
+/* portada que rota */
+{const im=[...$('heroS').querySelectorAll('img')];let h=0,tm;$('dots').innerHTML=im.map((_,i)=>`<button type="button" aria-label="Foto ${i+1}" aria-current="${i===0}"></button>`).join('');
+const go=i=>{im[h].classList.remove('on');h=(i+im.length)%im.length;im[h].classList.add('on');[...$('dots').children].forEach((d,k)=>d.setAttribute('aria-current',k===h));};
+const auto=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>go(h+1),4500);};
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go([...$('dots').children].indexOf(b));auto();});auto();}
 const close=()=>lb.classList.remove('on');
 $('lbX').onclick=close;$('lbP').onclick=()=>show(li-1);$('lbN').onclick=()=>show(li+1);
 lb.addEventListener('click',e=>{if(e.target===lb)close();});
